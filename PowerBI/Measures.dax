@@ -1,0 +1,18 @@
+DEFINE
+    MEASURE 'Plan'[Budget NZD] = SUM('Plan'[budget_profit])
+    MEASURE 'Plan'[Outlook NZD] = SUM('Plan'[forecast_profit])
+    MEASURE 'Plan'[Variance NZD] = [Outlook NZD] - [Budget NZD]
+    MEASURE 'Plan'[Volume effect] = SUM('Plan'[volume])
+    MEASURE 'Plan'[Price effect] = SUM('Plan'[price])
+    MEASURE 'Plan'[Cost effect] = SUM('Plan'[unit_cost])
+    MEASURE 'Plan'[Fixed effect] = SUM('Plan'[fixed_cost])
+EVALUATE
+ROW(
+    "Budget NZD", [Budget NZD],
+    "Outlook NZD", [Outlook NZD],
+    "Variance NZD", [Variance NZD],
+    "Volume effect", [Volume effect],
+    "Price effect", [Price effect],
+    "Cost effect", [Cost effect],
+    "Fixed effect", [Fixed effect]
+)

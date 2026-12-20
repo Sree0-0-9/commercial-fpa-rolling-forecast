@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "ee8b2837223d174c0003",
+  "position": {
+    "x": 650,
+    "y": 370,
+    "z": 3,
+    "width": 610,
+    "height": 330,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Plan"
+                    }
+                  },
+                  "Property": "period"
+                }
+              },
+              "queryRef": "Plan.period",
+              "nativeQueryRef": "period"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Plan"
+                    }
+                  },
+                  "Property": "Outlook NZD"
+                }
+              },
+              "queryRef": "Plan.Outlook NZD",
+              "nativeQueryRef": "Outlook NZD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Plan"
+                    }
+                  },
+                  "Property": "Budget NZD"
+                }
+              },
+              "queryRef": "Plan.Budget NZD",
+              "nativeQueryRef": "Budget NZD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Plan"
+                    }
+                  },
+                  "Property": "Variance NZD"
+                }
+              },
+              "queryRef": "Plan.Variance NZD",
+              "nativeQueryRef": "Variance NZD"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-NZ",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-NZ",
+    "tables": [
+      {
+        "name": "Plan",
+        "columns": [
+          {
+            "name": "period",
+            "dataType": "string",
+            "sourceColumn": "period",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "revenue",
+            "dataType": "double",
+            "sourceColumn": "revenue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "budget_profit",
+            "dataType": "double",
+            "sourceColumn": "budget_profit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "forecast_profit",
+            "dataType": "double",
+            "sourceColumn": "forecast_profit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gap",
+            "dataType": "double",
+            "sourceColumn": "gap",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume",
+            "dataType": "double",
+            "sourceColumn": "volume",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "price",
+            "dataType": "double",
+            "sourceColumn": "price",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit_cost",
+            "dataType": "double",
+            "sourceColumn": "unit_cost",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fixed_cost",
+            "dataType": "double",
+            "sourceColumn": "fixed_cost",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Budget NZD",
+            "expression": "SUM('Plan'[budget_profit])",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          },
+          {
+            "name": "Outlook NZD",
+            "expression": "SUM('Plan'[forecast_profit])",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          },
+          {
+            "name": "Variance NZD",
+            "expression": "[Outlook NZD] - [Budget NZD]",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          },
+          {
+            "name": "Volume effect",
+            "expression": "SUM('Plan'[volume])",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          },
+          {
+            "name": "Price effect",
+            "expression": "SUM('Plan'[price])",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          },
+          {
+            "name": "Cost effect",
+            "expression": "SUM('Plan'[unit_cost])",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          },
+          {
+            "name": "Fixed effect",
+            "expression": "SUM('Plan'[fixed_cost])",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Plan",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = Binary.Decompress(Binary.FromText(\"rZJLbhtBDET3AXITNsFP89OnMRx7bAhILEGWjBw/7JlxkEibLILZ9ICFx2KRp+V8OD7DeflY3q4LfLs+vy6Xh9P5+HK4wMvxvDw9vv/+f308wcfx+/XHAqfz4WmB69vh8vB0fC/p4efyvD6/fhESbxQg4cKBrh3EiQgJhJQ7qktCM0+rYggY91lM9U3d2J0NJVigiUUifVKzqGpM6DJAbKPy0G7Ig1eqdUzKotJYqTLblLqo3QT77HhDLVTkkF7d53P3ypKKpjqpwY7dfXrdqL2PVV3UKBST3VK5EMW00nkHlZ3qLAM1c1IzahCuKa1vCeSubhw2pBK4pzJUhPVhT4NOG7VMDsaRAc2ZSs0KljZLw6b10jbOHPUceYsU0DmboXUD2412MxGkOaL3CBzOUAGueVMFv4qb0Oxi5H8xoxGDVNJaAUYHTluZ6VnbL4PQRtaGvUKHdfLQ3KSNywqjuMotUmrhIZ5oo7aksXlRU0J2KyaT8MDU/gmNoau4sfWwWv09VOe+k7ROpM507AeVGo4ktEJdFEd8Ok3ZxbV5yVoX3UPnwZvOIs/n2KBegaBHrtDuglontkMr51VcTodXO7U7qP15+kpkt6fPFLTffv+nyy+o/9/xfwE=\", BinaryEncoding.Base64), Compression.Deflate),",
+                "    Rows = Csv.Document(Raw, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"period\", type text}, {\"revenue\", type number}, {\"budget_profit\", type number}, {\"forecast_profit\", type number}, {\"gap\", type number}, {\"volume\", type number}, {\"price\", type number}, {\"unit_cost\", type number}, {\"fixed_cost\", type number}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
