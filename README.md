@@ -2,6 +2,10 @@
 
 **Sreenath Suman | Independent simulation.** All orders and NZD assumptions describe a fictional NZ delivery service. The budget is fixed. This is operating profit before financing and taxes, not a cash flow forecast.
 
+## Power BI dashboard
+
+[![Power BI: monthly operating profit versus budget, the shortfall and its volume, price and cost drivers](screenshots/Rolling_Forecast.png)](screenshots/Rolling_Forecast.png?raw=true)
+
 ## Start here
 
 Open [Rolling-Forecast.xlsx](Rolling-Forecast.xlsx) in Excel. Use the July close below to advance the forecast, then inspect the profit bridge. See [Power Query](PowerBI/Workbook.pq) for the optional workbook connection.

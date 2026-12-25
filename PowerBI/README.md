@@ -1,5 +1,7 @@
 # Operating profit | Power BI source
 
+[![Power BI: monthly operating profit versus budget, the shortfall and its volume, price and cost drivers](../screenshots/Rolling_Forecast.png)](../screenshots/Rolling_Forecast.png?raw=true)
+
 Open [the standalone PBIX](Rolling_Forecast.pbix) in Power BI Desktop to view the revised report with data loaded. The PBIP files below are the original editable source.
 
 Independent simulation by Sreenath Suman. Extract the entire project before opening Plan.pbip in Power BI Desktop with project and enhanced report support. Keep both sibling folders. Select Refresh to load the synthetic snapshot; no service account or external file path is required.
