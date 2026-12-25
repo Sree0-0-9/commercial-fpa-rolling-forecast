@@ -8,7 +8,7 @@ Open [Rolling-Forecast.xlsx](Rolling-Forecast.xlsx) in Excel. Use the July close
 
 [Download the complete project (ZIP)](https://github.com/Sree0-0-9/commercial-fpa-rolling-forecast/archive/refs/heads/main.zip)
 
-The offline example is ready to explore. Power BI definitions were checked against their schemas, but the report has not been tested in Power BI Desktop.
+[Open the standalone Power BI report](PowerBI/Rolling_Forecast.pbix). The PBIX contains the refreshed synthetic snapshot and the revised Desktop layout.
 
 [Open the Excel model](Rolling-Forecast.xlsx). In the July 2026 to June 2027 window the model estimates NZ$261,236 against NZ$359,200 budget. The shortfall is NZ$97,964 (27.3%). Unit cost pressure costs about NZ$202,317. Price and volume help, but do not cover it. Ask procurement to compare carrier rates and inspect the mix of deliveries before assuming a price increase is necessary.
 
